@@ -80,6 +80,14 @@ function wrongAnswer(delta) {
     if (lives <= 0) stopRound('lives');
 }
 
+function shakeEl(el) {
+    if (!el) return;
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+    el.addEventListener('animationend', () => el.classList.remove('shake'), { once: true });
+}
+
 function closeResultBox() {
     byId('result-panel').classList.add('hidden');
     byId('level-content').classList.remove('game-over');
@@ -214,6 +222,7 @@ function drawClock() {
     const m = Math.floor(left / 60), sec = left % 60;
     byId('time-left').textContent = `${m}:${String(sec).padStart(2, '0')}`;
     byId('time-left').classList.toggle('time-low', left <= 10);
+    byId('time-bar-fill').classList.toggle('time-low', left <= 10);
     byId('time-bar-fill').style.width = (timeTotal ? left / timeTotal * 100 : 0) + '%';
 }
 
