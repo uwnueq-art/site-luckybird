@@ -179,6 +179,25 @@ a { color: var(--color-accent); }
 .tasks__crumbs { margin-bottom: var(--space-m); font-size: 0.9rem; }
 .tasks__pager { display: flex; justify-content: space-between; gap: var(--space-m); margin-top: var(--space-l); }
 
+.coursework__action {
+  margin-top: var(--space-l);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-white);
+  background: var(--color-accent);
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--color-accent-light);
+}
+
 @media (max-width: 64em) {
   .steps { flex-direction: column; gap: 2.5rem; }
   .steps__item { flex: 1 1 auto; }
