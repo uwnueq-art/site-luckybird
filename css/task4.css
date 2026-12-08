@@ -1,0 +1,194 @@
+.words {
+    --color-page: #eef1f6;
+    --color: #1f2430;
+    --color-card: #ffffff;
+    --color-result: #d64545;
+    --color-board: #3d6fd8;
+    --color-button: #1d9a4d;
+    --width-page: 64rem;
+    --height-panels: 24rem;
+    --height-source: 7.5rem;
+    --gap-main: 1rem;
+    --gap-chips: 0.75rem;
+    --radius-field: 0.75rem;
+    --radius-round: 62rem;
+    width: var(--width-page);
+    max-width: 100%;
+    margin: 1.5rem auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    grid-template-areas:
+        "source source"
+        "board result";
+    gap: var(--gap-main);
+    padding: 1.5rem;
+    background: transparent;
+    color: var(--color);
+    font-size: 1rem;
+}
+
+.words *,
+.words *::before,
+.words *::after {
+    box-sizing: border-box;
+}
+
+.words__field {
+    position: relative;
+    padding: 2rem 1rem 1rem;
+    border: 0.15rem solid var(--field-color);
+    background: transparent;
+}
+
+.words__field::before {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.9rem;
+    color: var(--field-color);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.words__field_source {
+    grid-area: source;
+    --field-color: var(--color);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--gap-chips);
+    min-height: var(--height-source);
+}
+
+.words__field_source::before {
+    content: "Блок 3";
+}
+
+.words__field_board {
+    grid-area: board;
+    --field-color: var(--color-board);
+    display: block;
+    height: var(--height-panels);
+}
+
+.words__field_board::before {
+    content: "Блок 2";
+}
+
+.words__field_board:empty::after {
+    content: "Перетащите слова сюда";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-board);
+    opacity: 0.5;
+    font-size: 1.15rem;
+    pointer-events: none;
+}
+
+.words__field_result {
+    grid-area: result;
+    --field-color: var(--color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    height: var(--height-panels);
+    background: transparent;
+}
+
+.words__field_result::before {
+    content: "Блок 1";
+}
+
+.words__form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.words__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem 0.9rem;
+    border: 0.12rem solid var(--color);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.words__input:focus {
+    border-color: var(--color-board);
+}
+
+.words__button {
+    padding: 0.65rem 1.2rem;
+    border: none;
+    background: var(--color-button);
+    color: #ffffff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.words__button:hover {
+    filter: brightness(1.2);
+}
+
+.words__button_reset {
+    background: var(--color-result);
+}
+
+.words__result-box {
+    --word-font-size: 1.6rem;
+    height: 4.5rem;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 0.35rem 0.6rem;
+    padding: 0.8rem 1rem;
+    border: 0.15rem solid var(--color-result);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.words__word {
+    color: var(--chip-color);
+    font-size: var(--word-font-size);
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.words__chip {
+    position: relative;
+    padding: 0.45rem 1.3rem;
+    border-radius: 50%;
+    background: var(--chip-color);
+    color: #ffffff;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.words__chip::after {
+    content: "";
+    position: absolute;
+    top: 0.12rem;
+    left: 0.9rem;
+    right: 0.9rem;
+    height: 35%;
+    pointer-events: none;
+}
+
+.words__chip_placed {
+    position: absolute;
+}
+
+.words__chip_dragging {
+    position: fixed;
+    z-index: 10;
+    cursor: grabbing;
+}
