@@ -92,6 +92,8 @@ function closeResultBox() {
     byId('result-panel').classList.add('hidden');
     byId('level-content').classList.remove('game-over');
     byId('record-mascot')?.classList.remove('show');
+    byId('lose-mascot')?.classList.remove('show');
+    byId('norm-mascot')?.classList.remove('show');
 }
 
 function getNextTask(l, s) {
@@ -121,7 +123,13 @@ function stopRound(reason) {
     byId('res-score').textContent = score;
     byId('res-best').textContent = r.best;
     byId('res-record').textContent = r.record ? 'Новый рекорд!' : '';
-    byId('record-mascot')?.classList.toggle('show', r.record);
+    const isLose = !passed || reason === 'lives';
+    const isRecord = !isLose && r.record;
+    const isNormal = !isLose && !r.record;
+    
+    byId('record-mascot')?.classList.toggle('show', isRecord);
+    byId('lose-mascot')?.classList.toggle('show', isLose);
+    byId('norm-mascot')?.classList.toggle('show', isNormal);
     byId('res-total').textContent = r.total;
     byId('res-rank').textContent = `${r.rank} из ${r.count}`;
 
