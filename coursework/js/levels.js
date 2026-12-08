@@ -232,7 +232,7 @@ function playTask14(content) {
 
     content.innerHTML =
         '<div class="task-box"><h3>Подбери размер и цвет как в образце</h3>' +
-        '<p>Колесо мыши размер треугольника, когда курсор внутри правого, вне поля — цвет. Можно использовать кнопки ниже.</p></div>' +
+        '<p>Колесо мыши размер меняет размер фигуры, когда курсор внутри правого, вне поля — цвет. Можно использовать кнопки ниже.</p></div>' +
         '<div class="size-arena">' +
             '<div class="size-box"><span class="size-box-label">Образец</span><div id="size-target"></div></div>' +
             '<div class="size-box interactive" id="wheel-zone" title="Крути колесико здесь, чтобы менять размер">' +
