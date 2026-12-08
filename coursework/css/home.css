@@ -43,3 +43,14 @@
 .known-row button:first-child { flex: 1; }
 .known-row button:last-child { padding: 10px 14px; }
 .login-box button.primary { width: 100%; }
+
+.wave-letter {
+    display: inline-block;
+    transform-origin: bottom center;
+    animation: wave 0.45s ease-in-out;
+}
+
+@keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
