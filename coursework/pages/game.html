@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра: Геометрический поиск</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/logo.css"">
+    <link rel="stylesheet" href="../css/game.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../../index.html" title="Переход на главную страницу" aria-label="Lucky Bird: на главную">
+            <span class="logo__symbol">
+    <span class="logo__head"></span>
+    <span class="logo__crest"></span>
+    <span class="logo__body"></span>
+    <span class="logo__wing logo__wing_top"></span>
+    <span class="logo__wing logo__wing_mid"></span>
+    <span class="logo__wing logo__wing_bot"></span>
+    <span class="logo__tail logo__tail_f1"></span>
+    <span class="logo__tail logo__tail_f2"></span>
+    <span class="logo__tail logo__tail_f3"></span>
+    </span>
+            <span class="logo__caption"></span>
+        </a>
+        <nav class="tabs" aria-label="Разделы сайта">
+            <a class="tab" href="../index.html" title="Переход на главную страницу">главная</a>
+            <a class="tab active" href="game.html" title="Переход к игре" aria-current="page" id="tab-play" data-auth="player.html">играть</a>
+            <a class="tab" href="rating.html" title="Переход к таблице рейтинга">рейтинг</a>
+            <button class="tab tab-help" id="btn-rules" type="button" title="Правила игры" aria-label="Правила игры">?</button>
+        </nav>
+        <div class="header-player">
+            <span>Игрок: <strong id="player-badge"></strong></span>
+            <a class="switch-btn" id="switch-player" href="player.html" title="Переход на страницу смены игрока">Сменить игрока</a>
+        </div>
+    </header>
+
+    <main class="page game-page">
+        <div id="main-header">
+            <span>Уровень: <strong id="sublevel-indicator">1.1</strong></span>
+            <button id="btn-finish" title="Досрочно завершить уровень и сохранить счет">Завершить</button>
+        </div>
+        <div class="game-layout">
+            <aside class="side-panel">
+                <div class="panel-block">
+                    <div id="panel-title" class="panel-title"></div>
+                    <label class="open-all" title="Включить свободный доступ ко всем уровням без прохождения">
+                        <input type="checkbox" id="side-open-all"> Режим проверки
+                    </label>
+                </div>
+                <div class="panel-block">
+                    <div class="stat-row"><span>Время</span><strong id="time-left">0:00</strong></div>
+                    <div class="time-bar"><div id="time-bar-fill"></div></div>
+                    <div class="stat-row"><span>Счет</span><strong id="global-score">0</strong></div>
+                    <div class="stat-row"><span>Лучший</span><strong id="best-score">0</strong></div>
+                    <div class="stat-row"><span>Жизни</span><strong id="lives" class="lives"></strong></div>
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title">Очки</div>
+                    <ul id="points-list" class="panel-list"></ul>
+                </div>
+                <details id="rules-box" class="panel-block" open title="Нажмите, чтобы свернуть или развернуть правила">
+                    <summary>Правила</summary>
+                    <ul id="rules-list" class="panel-list"></ul>
+                </details>
+            </aside>
+            <div class="game-main">
+                <nav id="level-nav" class="level-nav"></nav>
+                <div id="level-content"></div>
+            </div>
+            <aside id="result-panel" class="result-panel hidden">
+                <div id="res-title" class="panel-title">Время вышло</div>
+                <div class="result-score" id="res-score">0</div>
+                <div class="result-caption">очков</div>
+                <div id="res-record" class="record"></div>
+                <div id="res-pass" class="res-pass"></div>
+                <div class="stat-row"><span>Лучший в этой игре</span><strong id="res-best">0</strong></div>
+                <div class="stat-row"><span>Общий счет</span><strong id="res-total">0</strong></div>
+                <div class="stat-row"><span>Место в рейтинге</span><strong id="res-rank">1</strong></div>
+                <div id="res-actions" class="result-actions"></div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/rules.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/figures.js"></script>
+    <script src="../js/levels.js"></script>
+    <script src="../js/game.js"></script>
+    <img src="../img/dobrik.png" id="record-mascot" class="record-mascot" alt="Новый рекорд!">
+</body>
+</html>
