@@ -36,13 +36,35 @@ function drawMenu() {
     });
 }
 
+function initWaveTitle() {
+    const title = document.querySelector('.home-page h1');
+    if (!title) return;
+    const text = title.textContent;
+
+    function runWave() {
+        title.innerHTML = text
+            .split('')
+            .map((char, i) =>
+                char === ' '
+                    ? '<span class="wave-space">&nbsp;</span>'
+                    : `<span class="wave-letter" style="animation-delay:${(i * 0.05).toFixed(2)}s">${char}</span>`
+            )
+            .join('');
+    }
+
+    runWave();
+    title.addEventListener('mouseenter', runWave);
+}
+
 function startHome() {
     byId('btn-player').addEventListener('click', () => { location.href = 'pages/player.html'; });
     byId('menu-open-all').addEventListener('change', e => {
         toggleAllOpen(e.target.checked);
         refreshNav();
+        initWaveTitle();
         drawMenu();
     });
+    initWaveTitle();
     drawMenu();
 }
 
