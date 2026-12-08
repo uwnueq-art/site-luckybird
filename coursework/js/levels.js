@@ -46,6 +46,7 @@ function playTask11(content) {
         el.addEventListener('pointerdown', () => {
             if (locked || el.classList.contains('found') || el.classList.contains('dimmed')) return;
             if (!isTarget(it)) {
+                shakeEl(el);
                 wrongAnswer(getTaskConfig().bad);
                 showMsg(byColor ? 'Не тот цвет' : 'Не та форма', 'bad');
                 el.classList.add('dimmed');
@@ -148,6 +149,7 @@ function playTask12(content) {
             field.style.pointerEvents = 'none';
             runLater(startStage1, 600);
         } else {
+            shakeEl(selected);
             wrongAnswer(getTaskConfig().bad);
             showMsg('Не то', 'bad');
             selected.classList.remove('selected');
@@ -190,6 +192,7 @@ function playTask13(content) {
                 field.style.pointerEvents = 'none';
                 runLater(startStage1, 600);
             } else {
+                shakeEl(el);
                 wrongAnswer(getTaskConfig().bad);
                 showMsg('Не та фигура', 'bad');
                 el.classList.add('dimmed');
@@ -458,6 +461,7 @@ function startStage2() {
             }
 
             if (zone) {
+                shakeEl(zone);
                 wrongAnswer(getTaskConfig().bad);
                 showMsg('Не в ту корзину', 'bad');
             }
@@ -635,6 +639,7 @@ function playFastClickTask() {
             if (locked || el.dataset.hit) return;
             el.dataset.hit = '1';
             if (isTrap) {
+                shakeEl(el);
                 wrongAnswer(getTaskConfig().trap);
                 showMsg('Это красная ловушка!', 'bad');
                 el.classList.add('hit-bad');
