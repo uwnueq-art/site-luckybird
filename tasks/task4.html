@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 4 — Lucky Bird</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/task4.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="../index.html" aria-label="Lucky Bird — на главную">
+      <span class="logo__symbol">
+        <span class="logo__head"></span>
+        <span class="logo__crest"></span>
+        <span class="logo__body"></span>
+        <span class="logo__wing logo__wing_top"></span>
+        <span class="logo__wing logo__wing_mid"></span>
+        <span class="logo__wing logo__wing_bot"></span>
+        <span class="logo__tail logo__tail_f1"></span>
+        <span class="logo__tail logo__tail_f2"></span>
+        <span class="logo__tail logo__tail_f3"></span>
+      </span>
+      <span class="logo__caption"></span>
+    </a>
+    <input class="header__toggle" type="checkbox" id="nav-toggle">
+    <label class="header__burger" for="nav-toggle" aria-label="Меню"></label>
+    <ul class="header__menu">
+      <li><a class="header__link" href="../index.html">Главная страница</a></li>
+      <li><a class="header__link" href="../information.html">Советы по переезду</a></li>
+      <li><a class="header__link header__link_active" href="task.html" aria-current="page">Задания</a></li>
+    </ul>
+  </header>
+
+  <main class="section">
+    <article class="article">
+      <nav class="tasks__crumbs"><a href="task.html">Задания</a> / Задание 4</nav>
+      <h1>Задание 4</h1>
+      <p>Здесь располагается содержимое выполненного четвёртого задания.</p>
+
+      <section class="words" id="words-task">
+        <section class="words__field words__field_source" id="sourceField"></section>
+        <section class="words__field words__field_board" id="boardField"></section>
+
+        <section class="words__field words__field_result" id="resultField">
+          <form class="words__form" id="wordsForm">
+            <input class="words__input" id="wordsInput" type="text" placeholder="Например: лес-бочка-бык-крик-3-Бок" autocomplete="off">
+            <button class="words__button" type="submit">Разобрать</button>
+            <button class="words__button words__button_reset" id="resetButton" type="button">Очистить</button>
+          </form>
+
+          <div class="words__result-box" id="resultWords"></div>
+        </section>
+      </section>
+
+      <nav class="tasks__pager">
+        <a class="tasks__link" href="task3.html">← Предыдущее</a>
+        <a class="tasks__link" href="task.html">К списку →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="footer__inner">
+      <div class="footer__col">
+        <h3 class="footer__title">Контакты</h3>
+        <p class="footer__text">Телефон: +7 (900) 000-00-00</p>
+        <p class="footer__text">E-mail: info@luckybird.example</p>
+      </div>
+      <nav class="footer__col">
+        <h3 class="footer__title">Навигация</h3>
+        <div class="footer__nav">
+          <a class="footer__link" href="../index.html">Главная страница</a>
+          <a class="footer__link" href="../information.html">Советы по переезду</a>
+          <a class="footer__link" href="task.html">Задания</a>
+        </div>
+      </nav>
+      <p class="footer__copy">© 2026 Lucky Bird. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="../js/task4.js"></script>
+</body>
+</html>
